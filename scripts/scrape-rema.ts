@@ -1,0 +1,31 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { fetchPage } from "./lib/fetchPage.ts";
+import { saveHtml } from "./lib/saveHtml.ts";
+
+async function scrapeRema() {
+  const url = "https://rema1000.dk/avis";
+  const source = "REMA 1000";
+  const filename = "rema.html";
+
+  console.log(`[${source}] Starter scraping af: ${url}`);
+
+  try {
+    const { html, statusCode, pageTitle } = await fetchPage(url, source);
+    const { filePath } = saveHtml(filename, html);
+
+    console.log(`[${source}] Scraped med succes!`);
+    console.log(`  - Kilde: ${source}`);
+    console.log(`  - Status code: ${statusCode}`);
+    console.log(`  - Antal tegn HTML: ${html.length}`);
+    console.log(`  - Sidetitel extracted: ${pageTitle || "Ingen titel fundet"}`);
+    console.log(`  - Filnavn gemt: ${filename} (Sti: ${filePath})`);
+  } catch (error: any) {
+    console.error(`[${source}] Fejl under scraping:`, error.message || error);
+  }
+}
+
+scrapeRema();

@@ -1,0 +1,6 @@
+{
+  "name": "Mors Madplan",
+  "description": "En enkel og overskuelig madplan- og indkøbs-app til mor, baseret på ugens lokale tilbud og råvarer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
