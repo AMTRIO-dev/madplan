@@ -3,42 +3,29 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Offer } from "../types";
-import { fetchRemaOffers } from "./sources/rema";
-import { fetchNettoOffers } from "./sources/netto";
-import { fetchBrugsenOffers } from "./sources/brugsen";
+import type { OffersResponse } from "../types";
+import { fetchLiveOffers } from "../api";
+import { FALLBACK_OFFERS } from "../mockData";
 
-/**
- * Samler og normaliserer tilbud på tværs af alle butikker.
- * 
- * TODO: Her kan du tilføje datarensning og ensretning, f.eks.:
- * - Fjerne ulovlige tegn i navne
- * - Konvertere priser til ensartede formater (f.eks. øre eller kr med decimaler)
- * - Mappe butiksspecifikke kategorier til vores standard kategorisæt
- */
-export async function fetchAllOffers(): Promise<Offer[]> {
+export async function fetchAllOffers(forceRefresh = false): Promise<OffersResponse> {
   try {
-    const [rema, netto, brugsen] = await Promise.all([
-      fetchRemaOffers(),
-      fetchNettoOffers(),
-      fetchBrugsenOffers()
-    ]);
-
-    // Slå dem sammen til én samlet liste
-    const combined = [...rema, ...netto, ...brugsen];
-
-    // Eksempel på simpel datering/normalisering
-    return combined.map(offer => {
-      return {
-        ...offer,
-        // Sørg for at storeName og titler har pæn formatering
-        title: offer.title.trim(),
-        storeName: offer.storeName.trim()
-      };
-    });
+    const live = await fetchLiveOffers(forceRefresh);
+    if (live && Array.isArray(live.offers) && live.offers.length > 0) {
+      return live;
+    }
   } catch (error) {
-    console.error("Fejl i fetchAllOffers tilbuddene kunne ikke hentes:", error);
-    // Returner tom liste eller fallback for at undgå at hele appen crasher
-    return [];
+    console.warn("Live tilbudshentning fejlede, bruger lokal fallback:", error);
   }
+
+  return {
+    offers: FALLBACK_OFFERS,
+    fetchedAt: new Date().toISOString(),
+    location: "5683 Haarby",
+    source: "fallback",
+    counts: {
+      rema: FALLBACK_OFFERS.filter((o) => o.store === "rema").length,
+      netto: FALLBACK_OFFERS.filter((o) => o.store === "netto").length,
+      superbrugsen: FALLBACK_OFFERS.filter((o) => o.store === "superbrugsen").length,
+    },
+  };
 }

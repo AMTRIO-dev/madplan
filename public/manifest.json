@@ -1,0 +1,18 @@
+{
+  "name": "Mors Madplan – 5683 Haarby",
+  "short_name": "Mors Madplan",
+  "description": "Ugens tilbud fra REMA 1000, Netto og SuperBrugsen i Haarby, AI køleskabs-scan og nemme danske hverdagsretter.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfbf9",
+  "theme_color": "#5A5A40",
+  "lang": "da",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

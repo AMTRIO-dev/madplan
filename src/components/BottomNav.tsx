@@ -4,22 +4,33 @@
  */
 
 import React from "react";
-import { Home, Tag, Refrigerator, Calendar, ShoppingCart } from "lucide-react";
+import {
+  Calendar,
+  Home,
+  Refrigerator,
+  ShoppingCart,
+  Tag,
+} from "lucide-react";
 
-type ViewType = "home" | "offers" | "pantry" | "mealplan" | "shopping-list";
+export type ViewType =
+  | "home"
+  | "offers"
+  | "kitchen"
+  | "mealplan"
+  | "shopping-list";
 
 interface BottomNavProps {
   currentView: ViewType;
   onViewChange: (view: ViewType) => void;
-  pantryCount: number;
+  kitchenCount: number;
   shoppingListCount: number;
 }
 
 export default function BottomNav({
   currentView,
   onViewChange,
-  pantryCount,
-  shoppingListCount
+  kitchenCount,
+  shoppingListCount,
 }: BottomNavProps) {
   const navItems = [
     {
@@ -29,18 +40,18 @@ export default function BottomNav({
     },
     {
       id: "offers" as ViewType,
-      label: "Ugens Tilbud",
+      label: "Tilbud",
       icon: Tag,
     },
     {
-      id: "pantry" as ViewType,
-      label: "Mit Pantry",
+      id: "kitchen" as ViewType,
+      label: "Mit Køkken",
       icon: Refrigerator,
-      badge: pantryCount > 0 ? pantryCount : undefined,
+      badge: kitchenCount > 0 ? kitchenCount : undefined,
     },
     {
       id: "mealplan" as ViewType,
-      label: "Ugens Plan",
+      label: "Madplan",
       icon: Calendar,
     },
     {
@@ -52,8 +63,8 @@ export default function BottomNav({
   ];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#e5e5df] text-[#8a8a8a] shadow-[0_-4px_16px_rgba(0,0,0,0.04)] z-40 pb-safe">
-      <div className="max-w-4xl mx-auto px-1 sm:px-4 flex justify-between items-center h-16 sm:h-20">
+    <nav className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#e5e5df] text-[#8a8a8a] shadow-[0_-4px_16px_rgba(0,0,0,0.04)] z-40">
+      <div className="max-w-lg mx-auto px-1 flex justify-between items-center h-16 sm:h-18">
         {navItems.map((item) => {
           const IconComponent = item.icon;
           const isActive = currentView === item.id;
@@ -61,35 +72,33 @@ export default function BottomNav({
           return (
             <button
               key={item.id}
+              type="button"
               onClick={() => onViewChange(item.id)}
               className={`flex-1 flex flex-col items-center justify-center h-full transition-all relative cursor-pointer ${
                 isActive
                   ? "text-[#5A5A40] bg-[#fbfbf9] font-bold"
                   : "hover:text-[#5A5A40] hover:bg-[#f5f5f0]/40"
               }`}
-              style={{ minHeight: "64px" }}
             >
               <div className="relative flex justify-center items-center">
                 <IconComponent
-                  className={`h-5.5 w-5.5 sm:h-6 sm:w-6 transition-transform ${
-                    isActive ? "scale-110 stroke-[2.2]" : "stroke-[1.6]"
+                  className={`h-5 w-5 sm:h-6 sm:w-6 transition-transform ${
+                    isActive ? "scale-110 stroke-[2.2]" : "stroke-[1.7]"
                   }`}
                 />
-                
-                {/* Badge Indicator for counted pages */}
+
                 {item.badge !== undefined && (
-                  <span className="absolute -top-1.5 -right-2 bg-[#FF6321] text-white font-bold text-[9px] sm:text-[10px] w-4.5 h-4.5 rounded-full flex items-center justify-center border border-white shadow-sm">
+                  <span className="absolute -top-1.5 -right-2.5 bg-[#FF6321] text-white font-bold text-[10px] min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center border border-white shadow-xs">
                     {item.badge}
                   </span>
                 )}
               </div>
-              <span className="text-[10px] sm:text-xs mt-1.5 tracking-wide text-center">
+              <span className="text-[10px] sm:text-xs mt-1 tracking-wide text-center">
                 {item.label}
               </span>
-              
-              {/* Highlight bar inside button */}
+
               {isActive && (
-                <div className="absolute top-0 left-1 right-1 h-[3px] bg-[#5A5A40] rounded-full" />
+                <div className="absolute top-0 left-2 right-2 h-[3px] bg-[#5A5A40] rounded-full" />
               )}
             </button>
           );
